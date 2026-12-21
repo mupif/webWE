@@ -12,25 +12,28 @@ let interactive_json_data = {};
 
 const setAtValues = ['initialization', 'timestep'];
 const valueTypes = ['Scalar', 'Vector', 'Tensor', 'ScalarArray', 'VectorArray', 'TensorArray'];
+// the values of Type that mupif accepts: keep equal to mupif.meta.IOMeta.Type (mupif/meta.py)
 const dataTypes = [
     'mupif.Property',
     'mupif.TemporalProperty',
     'mupif.Field',
     'mupif.TemporalField',
-    'mupif.Function',
     'mupif.HeavyStruct',
     'mupif.PyroFile',
     'mupif.String',
+    'mupif.ParticleSet',
     'mupif.GrainState',
+    'mupif.Function',
     'mupif.DataList[mupif.Property]',
     'mupif.DataList[mupif.TemporalProperty]',
     'mupif.DataList[mupif.Field]',
     'mupif.DataList[mupif.TemporalField]',
-    'mupif.DataList[mupif.Function]',
     'mupif.DataList[mupif.HeavyStruct]',
-    'mupif.DataList[mupif.PyroFile]',
     'mupif.DataList[mupif.String]',
-    'mupif.DataList[mupif.GrainState]'
+    'mupif.DataList[mupif.ParticleSet]',
+    'mupif.DataList[mupif.GrainState]',
+    'mupif.DataList[mupif.Function]',
+    'mupif.DataList[mupif.PiecewiseLinFunction]'
 ];
 
 let interactive_inputs = [
