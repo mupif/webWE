@@ -651,9 +651,12 @@ function checkMetadataFormat(md){
 // ====================================================================================================
 
 function generateCodeFromMetadata(md){
+    // the Python class of a Type value, for the generated isInstance checks: mupif.DataList for lists, and
+    // mupif.HeavyStruct for mupif.GrainState (a grain state is a HeavyStruct; there is no class mupif.GrainState)
     function fixTypeForCode(val){
         let parts = val.split('[');
         if(parts.length > 1){return parts[0];}
+        if(val === 'mupif.GrainState'){return 'mupif.HeavyStruct';}
         return val;
     }
 
