@@ -889,7 +889,7 @@ function generateCodeFromMetadata(md){
             if(valueType === 'Scalar'){val = "''"}
             if(valueType === 'Vector'){val = "['']"}
             if(valueType === 'Tensor'){val = "[['']]"}
-            codel_lines.push("\t\tmodel.set(mupif.String(value=" + val + ", dataID=" + dataId + ", valueType=mupif.ValueType." + valueType + ", time=None), '" + objId + "')");
+            codel_lines.push("\t\tmodel.set(mupif.String(value=" + val + ", dataID=" + dataId + ", valueType=mupif.ValueType." + valueType + "), '" + objId + "')");
         } else if (type === "mupif.PyroFile") {
             varNumber++;
             let varName = `pf${varNumber}`;
