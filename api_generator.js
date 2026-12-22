@@ -12,25 +12,28 @@ let interactive_json_data = {};
 
 const setAtValues = ['initialization', 'timestep'];
 const valueTypes = ['Scalar', 'Vector', 'Tensor', 'ScalarArray', 'VectorArray', 'TensorArray'];
+// the values of Type that mupif accepts: keep equal to mupif.meta.IOMeta.Type (mupif/meta.py)
 const dataTypes = [
     'mupif.Property',
     'mupif.TemporalProperty',
     'mupif.Field',
     'mupif.TemporalField',
-    'mupif.Function',
     'mupif.HeavyStruct',
     'mupif.PyroFile',
     'mupif.String',
+    'mupif.ParticleSet',
     'mupif.GrainState',
+    'mupif.Function',
     'mupif.DataList[mupif.Property]',
     'mupif.DataList[mupif.TemporalProperty]',
     'mupif.DataList[mupif.Field]',
     'mupif.DataList[mupif.TemporalField]',
-    'mupif.DataList[mupif.Function]',
     'mupif.DataList[mupif.HeavyStruct]',
-    'mupif.DataList[mupif.PyroFile]',
     'mupif.DataList[mupif.String]',
-    'mupif.DataList[mupif.GrainState]'
+    'mupif.DataList[mupif.ParticleSet]',
+    'mupif.DataList[mupif.GrainState]',
+    'mupif.DataList[mupif.Function]',
+    'mupif.DataList[mupif.PiecewiseLinFunction]'
 ];
 
 let interactive_inputs = [
@@ -648,9 +651,12 @@ function checkMetadataFormat(md){
 // ====================================================================================================
 
 function generateCodeFromMetadata(md){
+    // the Python class of a Type value, for the generated isInstance checks: mupif.DataList for lists, and
+    // mupif.HeavyStruct for mupif.GrainState (a grain state is a HeavyStruct; there is no class mupif.GrainState)
     function fixTypeForCode(val){
         let parts = val.split('[');
         if(parts.length > 1){return parts[0];}
+        if(val === 'mupif.GrainState'){return 'mupif.HeavyStruct';}
         return val;
     }
 
@@ -883,7 +889,7 @@ function generateCodeFromMetadata(md){
             if(valueType === 'Scalar'){val = "''"}
             if(valueType === 'Vector'){val = "['']"}
             if(valueType === 'Tensor'){val = "[['']]"}
-            codel_lines.push("\t\tmodel.set(mupif.String(value=" + val + ", dataID=" + dataId + ", valueType=mupif.ValueType." + valueType + ", time=None), '" + objId + "')");
+            codel_lines.push("\t\tmodel.set(mupif.String(value=" + val + ", dataID=" + dataId + ", valueType=mupif.ValueType." + valueType + "), '" + objId + "')");
         } else if (type === "mupif.PyroFile") {
             varNumber++;
             let varName = `pf${varNumber}`;
@@ -896,7 +902,7 @@ function generateCodeFromMetadata(md){
             code.push(`\t\t${varName} = mupif.HeavyStruct(h5path='input.h5', mode='readwrite', id=${dataId})`);
             code.push(`\t\tdaemon.register(${varName})`);
             code.push(`\t\t${varName}.exposeData()`);
-            codel_lines.push(`\t\tmodel.set(mupif.String(${varName}, '${objId}')`);
+            codel_lines.push(`\t\tmodel.set(${varName}, '${objId}')`);
         } else {
             codel_lines.push("\t\t# setting input of type " + type + " not implemented");
         }
