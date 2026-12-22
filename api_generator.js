@@ -902,7 +902,7 @@ function generateCodeFromMetadata(md){
             code.push(`\t\t${varName} = mupif.HeavyStruct(h5path='input.h5', mode='readwrite', id=${dataId})`);
             code.push(`\t\tdaemon.register(${varName})`);
             code.push(`\t\t${varName}.exposeData()`);
-            codel_lines.push(`\t\tmodel.set(mupif.String(${varName}, '${objId}')`);
+            codel_lines.push(`\t\tmodel.set(${varName}, '${objId}')`);
         } else {
             codel_lines.push("\t\t# setting input of type " + type + " not implemented");
         }
